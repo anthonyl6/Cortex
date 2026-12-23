@@ -1,0 +1,65 @@
+{
+  "version": 1,
+  "regions": [
+    "data",
+    "model",
+    "training",
+    "neurons",
+    "eval",
+    "system",
+    "deploy"
+  ],
+  "bounds": {
+    "min": [
+      -0.6971075701098002,
+      -0.7277605883204078,
+      -0.86
+    ],
+    "max": [
+      0.7050070504464537,
+      0.5277605883204078,
+      0.86
+    ]
+  },
+  "sections": [
+    {
+      "name": "points",
+      "type": "Float32Array",
+      "offset": 0,
+      "length": 92223
+    },
+    {
+      "name": "pointRegion",
+      "type": "Uint8Array",
+      "offset": 368892,
+      "length": 30741
+    },
+    {
+      "name": "contours",
+      "type": "Int16Array",
+      "offset": 399636,
+      "length": 177306,
+      "quantization": 30000
+    },
+    {
+      "name": "hitPositions",
+      "type": "Float32Array",
+      "offset": 754248,
+      "length": 30552
+    },
+    {
+      "name": "hitIndex",
+      "type": "Uint32Array",
+      "offset": 876456,
+      "length": 55485
+    }
+  ],
+  "attribution": {
+    "title": "Brain for Blender",
+    "author": "Anderson M. Winkler",
+    "url": "https://brainder.org/brain-for-blender",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "changes": "Resampled to a point cloud, sliced into contours, decimated, and regrouped into lobes by Cortex."
+  }
+}

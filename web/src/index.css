@@ -1,0 +1,75 @@
+@import "tailwindcss";
+
+/* Height-based variants: Tailwind's breakpoints only cover width. */
+@custom-variant short (@media (max-height: 760px));
+@custom-variant tiny (@media (max-height: 560px));
+
+@theme {
+  --color-bp-950: #020a14;
+  --color-bp-900: #04121f;
+  --color-bp-850: #061829;
+  --color-bp-800: #0a2238;
+  --color-bp-700: #11324f;
+  --color-bp-line: #1b4466;
+  --color-bp-dim: #5b84a8;
+  --color-ink: #d6ecff;
+  --color-signal: #5ee7ff;
+  --color-warn: #ffb547;
+  --color-ok: #7dffb2;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--color-bp-950);
+  color: var(--color-ink);
+  font-family: var(--font-mono);
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--color-signal) 35%, transparent);
+}
+
+/* Blueprint sheet: plain backdrop (the only grid is the 3D floor under the brain) */
+.bp-grid {
+  background-color: var(--color-bp-900);
+}
+
+.bp-vignette {
+  background: radial-gradient(ellipse at center, transparent 45%, rgba(2, 10, 20, 0.85) 100%);
+}
+
+.bp-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+.bp-scroll::-webkit-scrollbar-thumb {
+  background: var(--color-bp-line);
+}
+.bp-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+input[type="range"] {
+  accent-color: var(--color-signal);
+}
+
+@keyframes bp-blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.25;
+  }
+}
+.bp-blink {
+  animation: bp-blink 1.2s ease-in-out infinite;
+}
